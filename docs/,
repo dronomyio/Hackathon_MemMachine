@@ -1,0 +1,73 @@
+graph TB
+    subgraph "Docker Compose Stack"
+        subgraph "Database Layer"
+            PG[(PostgreSQL  
+pgvector  
+Port: 5432)]
+            NEO[(Neo4j  
+Graph DB  
+Port: 7687)]
+        end
+        
+        subgraph "MemMachine Service"
+            MM[MemMachine Server  
+Port: 9000:8080  
+Memory API]
+            CONFIG[configuration.yml  
+Embeddings & LLM Config]
+        end
+        
+        subgraph "Benchmark Test Service"
+            RUNNER[Test Runner  
+amnesia_test.py]
+            
+            subgraph "Agents"
+                BASIC[BasicAgent  
+In-Memory List  
+Max 5 messages]
+                MEMM[MemMachineAgent  
+Persistent Memory  
+Full Context]
+            end
+            
+            LLM[LLM Client  
+Mock/Gemini/OpenAI]
+        end
+    end
+    
+    subgraph "External Services"
+        GEMINI[Google Gemini API  
+gemini-1.5-flash]
+        OPENAI[OpenAI API  
+gpt-4.1-mini]
+    end
+    
+    %% Database connections
+    MM -->|Profile Memory| PG
+    MM -->|Episodic Memory| NEO
+    MM -.->|Uses| CONFIG
+    
+    %% Benchmark connections
+    RUNNER -->|Runs Test| BASIC
+    RUNNER -->|Runs Test| MEMM
+    
+    BASIC -->|Calls| LLM
+    MEMM -->|Calls| LLM
+    MEMM -.->|Store/Retrieve  
+Fallback Mode| MM
+    
+    %% LLM connections
+    LLM -.->|Mock Mode| LLM
+    LLM -.->|API Calls| GEMINI
+    LLM -.->|API Calls| OPENAI
+    
+    %% Styling
+    classDef database fill:#4CAF50,stroke:#2E7D32,color:#fff
+    classDef service fill:#2196F3,stroke:#1565C0,color:#fff
+    classDef agent fill:#FF9800,stroke:#E65100,color:#fff
+    classDef external fill:#9C27B0,stroke:#6A1B9A,color:#fff
+    
+    class PG,NEO database
+    class MM,RUNNER,LLM service
+    class BASIC,MEMM agent
+    class GEMINI,OPENAI external
