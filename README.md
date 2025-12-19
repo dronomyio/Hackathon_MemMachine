@@ -20,6 +20,10 @@ The benchmark runs a simple but powerful test:
 - **MemMachineAgent** (persistent memory):  Successfully recalls the password from MemMachine
 
 ## Architecture
+<img width="1206" height="592" alt="Screenshot 2025-12-18 at 1 39 22 PM" src="https://github.com/user-attachments/assets/ae88c0ce-c3ad-4f18-aa2e-cbcf66f1ff8d" />
+
+<img width="447" height="704" alt="Screenshot 2025-12-18 at 1 41 33 PM" src="https://github.com/user-attachments/assets/6fcb5070-7d9e-492a-875f-9c66696d3802" />
+
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
